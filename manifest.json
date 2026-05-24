@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "They Live — Put On The Glasses",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Media literacy saving throw. See the rhetorical mechanics behind web content. 24-archetype taxonomy, 4 suits. BYOK — your Anthropic API key, your machine, your call.",
   "permissions": [
     "activeTab",
