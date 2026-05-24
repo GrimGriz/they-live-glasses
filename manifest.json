@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "They Live — Put On The Glasses",
+  "version": "0.2.0",
+  "description": "Media literacy saving throw. See the rhetorical mechanics behind web content. 24-archetype taxonomy, 4 suits. BYOK — your Anthropic API key, your machine, your call.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://api.anthropic.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/glasses-off-16.png",
+      "48": "icons/glasses-off-48.png",
+      "128": "icons/glasses-off-128.png"
+    },
+    "default_title": "They Live — Put On The Glasses"
+  },
+  "commands": {
+    "activate-glasses": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+L",
+        "mac": "Command+Shift+L"
+      },
+      "description": "Activate region selection mode — draw a box around any content to classify it"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/glasses-off-16.png",
+    "48": "icons/glasses-off-48.png",
+    "128": "icons/glasses-off-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "they-live-glasses@grimgriz.local",
+      "strict_min_version": "121.0"
+    }
+  }
+}

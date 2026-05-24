@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>They Live</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="tl-popup">
+    <div class="tl-scanlines"></div>
+
+    <div class="tl-header">
+      <div class="tl-title">THEY LIVE</div>
+      <div class="tl-sub">PUT ON THE GLASSES</div>
+    </div>
+
+    <div class="tl-status" id="status">
+      <span class="tl-status-dot" id="status-dot"></span>
+      <span id="status-text">READY</span>
+    </div>
+
+    <button class="tl-activate-btn" id="activate-btn">
+      ▶ ACTIVATE GLASSES
+    </button>
+
+    <div class="tl-shortcut">
+      or press <kbd>Ctrl+Shift+L</kbd>
+    </div>
+
+    <div class="tl-divider"></div>
+
+    <div class="tl-footer">
+      <button class="tl-settings-btn" id="settings-btn">⚙ SETTINGS</button>
+      <div class="tl-version">v0.2.0</div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>They Live — Settings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0a0a0a;
+      color: #ffffff;
+      font-family: 'Special Elite', 'Courier New', monospace;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 48px 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+    }
+
+    .header { margin-bottom: 36px; }
+    .title {
+      font-size: 32px;
+      letter-spacing: 0.35em;
+      color: #ffffff;
+      line-height: 1;
+    }
+    .sub {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .section { margin-bottom: 32px; }
+
+    .section-label {
+      font-size: 9px;
+      letter-spacing: 0.35em;
+      color: rgba(255,255,255,0.35);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #ffffff;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.15s;
+      letter-spacing: 0.05em;
+    }
+
+    input:focus { border-color: rgba(255,255,255,0.5); }
+
+    .input-hint {
+      font-size: 9px;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.08em;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .input-hint a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: underline;
+    }
+
+    .model-select {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .model-opt {
+      flex: 1;
+      padding: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.15);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+      color: rgba(255,255,255,0.5);
+      font-family: 'Special Elite', 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .model-opt:hover {
+      border-color: rgba(255,255,255,0.35);
+      color: rgba(255,255,255,0.8);
+    }
+
+    .model-opt.selected {
+      border-color: rgba(255,255,255,0.6);
+      color: #ffffff;
+      background: rgba(255,255,255,0.07);
+    }
+
+    .model-cost {
+      display: block;
+      font-size: 8px;
+      color: rgba(255,255,255,0.3);
+      margin-top: 3px;
+      letter-spacing: 0.1em;
+    }
+
+    .save-btn {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #ffffff;
+      font-family: 'Special Elite', 'Courier New', monospace;
+      font-size: 12px;
+      letter-spacing: 0.25em;
+      padding: 12px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.15s;
+      margin-top: 8px;
+    }
+
+    .save-btn:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.5);
+    }
+
+    .save-btn:active {
+      background: rgba(255,255,255,0.18);
+    }
+
+    .status-msg {
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 10px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .status-msg.success {
+      display: block;
+      color: #44ff44;
+      border: 1px solid rgba(68,255,68,0.5);
+      background: rgba(68,255,68,0.08);
+      font-size: 13px;
+      letter-spacing: 0.25em;
+    }
+
+    .status-msg.error {
+      display: block;
+      color: #ff4444;
+      border: 1px solid rgba(255,68,68,0.2);
+    }
+
+    .about {
+      font-size: 9px;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.08em;
+      line-height: 1.7;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 24px;
+      margin-top: 8px;
+    }
+
+    .shortcut-info {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 12px;
+    }
+
+    .shortcut-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .shortcut-row:last-child { margin-bottom: 0; }
+
+    kbd {
+      font-family: 'Courier New', monospace;
+      font-size: 9px;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 2px 6px;
+      color: rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.04);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title">THEY LIVE</div>
+      <div class="sub">Settings — Put On The Glasses</div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">API Configuration</div>
+      <label for="api-key">Anthropic API Key</label>
+      <input type="password" id="api-key" placeholder="sk-ant-..." autocomplete="off" spellcheck="false">
+      <div class="input-hint">
+        Your key is stored locally in the extension and sent only to Anthropic's API.
+        Get one at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a>.
+        Note: API access is separate from the claude.ai subscription.
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Model</div>
+      <div class="model-select">
+        <button class="model-opt selected" data-model="claude-haiku-4-5-20251001" id="opt-haiku">
+          HAIKU
+          <span class="model-cost">Fast · ~$0.001/analysis</span>
+        </button>
+        <button class="model-opt" data-model="claude-sonnet-4-6" id="opt-sonnet">
+          SONNET
+          <span class="model-cost">Nuanced · ~$0.005/analysis</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Keyboard Shortcut</div>
+      <div class="shortcut-info">
+        <div class="shortcut-row">
+          <span>Activate region selection</span>
+          <kbd>Ctrl+Shift+L</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span>Cancel selection</span>
+          <kbd>Esc</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span>Right-click on selected text</span>
+          <kbd>Put On The Glasses</kbd>
+        </div>
+      </div>
+    </div>
+
+    <button class="save-btn" id="save-btn">SAVE SETTINGS</button>
+    <div class="status-msg" id="status-msg"></div>
+
+    <div class="about">
+      THEY LIVE v0.2.0 — Media literacy saving throw. 24-archetype taxonomy, 4 suits.
+      Draw a box around any web content to see the rhetorical mechanics at work.
+      This tool names mechanics; you decide what to do with them.
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

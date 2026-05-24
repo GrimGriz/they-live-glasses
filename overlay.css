@@ -1,0 +1,433 @@
+/* ============================================================
+   THEY LIVE — Overlay CSS
+   Selection UI + Two-face flip card injected into host pages
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
+
+/* ---- SELECTION MODE OVERLAY -------------------------------- */
+
+#tl-selection-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 2147483640;
+  cursor: crosshair;
+  user-select: none;
+}
+
+.tl-selection-hint {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Special Elite', 'Courier New', monospace;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(5, 5, 5, 0.85);
+  padding: 6px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#tl-selection-box {
+  position: fixed;
+  border: 2px dashed rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.04);
+  z-index: 2147483641;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+
+/* ---- CARD WRAPPER (positioned to selection region) --------- */
+
+.tl-card-wrapper {
+  position: fixed;
+  z-index: 2147483645;
+  perspective: 1200px;
+  font-family: 'Special Elite', 'Courier New', monospace;
+  min-width: 280px;
+  min-height: 160px;
+}
+
+/* ---- THE CARD (3D flip container) -------------------------- */
+
+.tl-card {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.tl-card.flipped {
+  transform: rotateY(180deg);
+  cursor: default;
+}
+
+/* ---- SHARED FACE STYLES ------------------------------------ */
+
+.tl-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #050505;
+  overflow: hidden;
+  min-height: inherit;
+}
+
+/* ---- SCANLINES (both faces) -------------------------------- */
+
+.tl-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.18) 2px,
+    rgba(0, 0, 0, 0.18) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tl-card-face > *:not(.tl-scanlines) {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---- FRONT FACE — THE REVEAL ------------------------------- */
+
+.tl-card-front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 20px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Front stack centers the billboard word + suit subtext as one unit. */
+.tl-front-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.tl-front-suit-sub {
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--suit-color, rgba(255,255,255,0.5));
+  opacity: 0.85;
+  font-family: 'Special Elite', 'Courier New', monospace;
+}
+
+.tl-big-word {
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  /* Glow animation: word stays white, suit color emanates */
+  animation: tl-word-glow 3.5s ease-in-out infinite;
+  /* font-size set dynamically by JS */
+}
+
+@keyframes tl-word-glow {
+  0%, 100% {
+    text-shadow:
+      0 0 15px var(--suit-color, rgba(255,255,255,0.6)),
+      0 0 35px var(--suit-glow, rgba(255,255,255,0.3)),
+      0 0 70px var(--suit-glow, rgba(255,255,255,0.15));
+  }
+  50% {
+    text-shadow:
+      0 0 25px var(--suit-color, rgba(255,255,255,0.8)),
+      0 0 55px var(--suit-glow, rgba(255,255,255,0.4)),
+      0 0 110px var(--suit-glow, rgba(255,255,255,0.2)),
+      0 0 180px var(--suit-glow, rgba(255,255,255,0.08));
+  }
+}
+
+.tl-front-hint {
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.2);
+  text-transform: uppercase;
+  z-index: 3;
+}
+
+/* ---- BACK FACE — THE ANALYSIS ------------------------------ */
+
+.tl-card-back {
+  transform: rotateY(180deg);
+  overflow-y: auto;
+  padding: 18px 18px 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--suit-color, rgba(255,255,255,0.15));
+  box-shadow:
+    0 0 0 1px var(--suit-color, transparent),
+    0 0 30px var(--suit-glow, transparent),
+    inset 0 0 60px rgba(0,0,0,0.6);
+  /* Allow back to grow taller than front if needed */
+  min-height: inherit;
+  height: auto;
+  max-height: 80vh;
+  color: #ffffff;
+}
+
+.tl-card-back::-webkit-scrollbar { width: 3px; }
+.tl-card-back::-webkit-scrollbar-track { background: transparent; }
+.tl-card-back::-webkit-scrollbar-thumb { background: var(--suit-color, rgba(255,255,255,0.2)); }
+
+/* ---- CLOSE BUTTON ----------------------------------------- */
+
+.tl-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 6px;
+  line-height: 1;
+  font-family: 'Courier New', monospace;
+  z-index: 10;
+  transition: color 0.15s;
+}
+.tl-close:hover { color: #ffffff; }
+
+/* ---- BACK FACE ANALYSIS CONTENT — line-by-line reveal ------ */
+
+.tl-reveal-item {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.tl-reveal-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Back verdict header: [SUIT] · ARCHETYPE.
+   The suit label is small and colored; the archetype is the load-bearing word. */
+.tl-back-verdict {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tl-back-suit-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--suit-color, rgba(255,255,255,0.5));
+  flex-shrink: 0;
+}
+
+.tl-back-sep {
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 12px;
+}
+
+.tl-back-archetype {
+  font-size: 18px;
+  letter-spacing: 0.15em;
+  color: #ffffff;
+  text-transform: uppercase;
+  font-weight: normal;
+  text-shadow: 0 0 8px var(--suit-glow, rgba(255,255,255,0.2));
+}
+
+.tl-secondary-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.tl-secondary-tag {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 2px 6px;
+  text-transform: uppercase;
+}
+
+.tl-subtext {
+  font-size: 11px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+  padding: 10px;
+  border-left: 2px solid var(--suit-color, #666);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.tl-mechanics-label {
+  font-size: 8px;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.tl-mechanics {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px;
+}
+
+.tl-mechanics li {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 3px 0 3px 14px;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  position: relative;
+}
+
+.tl-mechanics li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--suit-color, #666);
+  font-size: 8px;
+  top: 4px;
+}
+
+.tl-note {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.28);
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.tl-confidence {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 8px;
+}
+
+.tl-conf-label {
+  font-size: 8px;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.25);
+  text-transform: uppercase;
+}
+
+.tl-conf-dots {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--suit-color, #666);
+}
+
+/* ---- LOADING STATE ----------------------------------------- */
+
+.tl-loading-wrapper {
+  position: fixed;
+  z-index: 2147483645;
+  background: rgba(5, 5, 5, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Special Elite', 'Courier New', monospace;
+  overflow: hidden;
+  min-width: 200px;
+  min-height: 80px;
+}
+
+.tl-loading-inner {
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.tl-loading-text {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  animation: tl-pulse 1.8s ease-in-out infinite;
+}
+
+.tl-loading-sub {
+  font-size: 8px;
+  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.25);
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+@keyframes tl-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.tl-center-fixed {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+/* ---- ERROR ------------------------------------------------- */
+
+.tl-error-wrapper {
+  position: fixed;
+  z-index: 2147483645;
+  background: rgba(5, 5, 5, 0.92);
+  border: 1px solid rgba(255, 34, 34, 0.35);
+  padding: 16px 18px;
+  font-family: 'Special Elite', 'Courier New', monospace;
+  color: #ffffff;
+  overflow: hidden;
+  min-width: 280px;
+}
+
+.tl-error-label {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: #ff2222;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+.tl-error-msg {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.5;
+  position: relative;
+  z-index: 2;
+}
